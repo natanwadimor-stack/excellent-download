@@ -9,27 +9,25 @@
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
   body{background:#0f172a;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
   .card{background:#1e293b;padding:30px;border-radius:16px;max-width:450px;width:100%;text-align:center}
-  h1{font-size:28px;margin-bottom:10px;letter-spacing:1px}
+  h1{font-size:28px;margin-bottom:10px}
   p{color:#94a3b8;margin-bottom:20px;line-height:1.5}
   input{width:100%;padding:14px;border-radius:10px;border:none;margin-bottom:15px;font-size:16px}
   .download-btn{display:block;width:100%;background:#22c55e;color:#fff;border:none;padding:16px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
-  .note{font-size:12px;color:#64748b;margin-top:15px}
 </style>
 </head>
 <body>
   <div class="card">
     <h1>EXCELLENT AREA</h1>
-    <p>Tempel tautan video dari Excellent Area di sini, lalu klik Download.</p>
-    <input id="linkInput" type="text" placeholder="Contoh: https://excellentarea.vercel.app/?v=39">
+    <p>Tempel tautan yang kamu salin dari Excellent Area di sini, lalu klik Download.</p>
+    <input id="linkInput" type="text" placeholder="Tempel tautan di sini...">
     <button class="download-btn" onclick="download()">⬇ DOWNLOAD SEKARANG</button>
-    <div class="note">Setelah klik, iklan akan muncul dulu lalu video akan terbuka</div>
   </div>
 <script>
 function download(){
   var link = document.getElementById('linkInput').value.trim();
-  if(!link){ alert('Tempel link dulu!'); return; }
-  if(link.indexOf('excellentarea.vercel.app') === -1){
-    alert('Maaf, cuma link dari Excellent Area yang bisa di-download!');
+  if(!link){ alert('Tempel tautan dulu!'); return; }
+  if(link.indexOf('slicedrv.com') === -1 && link.indexOf('excellentarea.vercel.app') === -1 && link.indexOf('natanwadimor-stack.github.io/Natan-web') === -1){
+    alert('Maaf, cuma tautan dari Excellent Area yang bisa di-download!');
     return;
   }
   window.open('https://full-measure.org/4/802c2aa22d40219620645eee849e4c87','_blank');
