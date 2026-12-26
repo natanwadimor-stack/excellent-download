@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EXCELLENT AREA - Download</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+  body{background:#0f0f0f;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+  .box{background:#1a1a1a;border:1px solid #333;border-radius:16px;padding:28px;width:100%;max-width:500px;text-align:center}
+  h1{font-size:22px;margin-bottom:6px}
+  h1 span{color:#00ff88}
+  p.sub{color:#aaa;font-size:13px;margin-bottom:20px;line-height:1.5}
+  input{width:100%;padding:14px;border-radius:10px;border:1px solid #444;background:#111;color:#fff;font-size:14px;outline:none;margin-bottom:12px}
+  input:focus{border-color:#00ff88}
+  button{width:100%;padding:14px;border:none;border-radius:10px;background:#00ff88;color:#000;font-weight:bold;font-size:15px;cursor:pointer}
+  #hasil{margin-top:18px;display:none}
+  .valid{background:#0a2e1a;border:1px solid #00ff88;color:#00ff88;padding:14px;border-radius:10px;margin-bottom:12px;font-size:14px}
+  .invalid{background:#2e0a0a;border:1px solid #ff4444;color:#ff8888;padding:14px;border-radius:10px;margin-bottom:12px;font-size:14px}
+  .dl{background:#ffcc00;color:#000;text-decoration:none;display:block;padding:16px;border-radius:10px;font-weight:bold;font-size:16px;margin-top:10px}
+  .ad{background:#222;border:1px dashed #444;padding:20px;border-radius:10px;color:#888;font-size:12px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>EXCELLENT <span>DOWNLOAD</span></h1>
+  <p class="sub">Khusus download video dari EXCELLENT AREA<br>Salin link dari web nonton, terus tempel di sini.<br>Mau download Video berapa aja bebas bro.</p>
+
+  <input id="linkInput" type="text" placeholder="Tempel link disini... contoh: https://excellentarea.vercel.app/?v=39">
+  <button onclick="cekLink()">CEK & DOWNLOAD</button>
+
+  <div id="hasil"></div>
+
+  <div class="ad">
+    <!-- TEMPEL KODE IKLAN ADSTERRA KAMU DI SINI -->
+    SLOT IKLAN ADSTERRA KAMU
+  </div>
+</div>
+
+<script>
+  // Semua video kamu taro disini, tapi TIDAK ditampilin jadi list
+  // Orang cuma bisa download kalau tempel link ?v= yang bener
+  const videos = {
+    37: "https://slicedrv.com/upload?v=1JBw1bSG1",
+    38: "https://slicedrv.com/upload?v=Xd8LSZ6V1",
+    39: "https://slicedrv.com/upload?v=k04Y8xHi1"
+    // Tambahin Video 1-36 disini bro, contoh:
+    // 1: "https://slicedrv.com/upload?v=xxxx",
+    // 2: "https://slicedrv.com/upload?v=xxxx",
+  };
+
+  function cekLink(){
+    const input = document.getElementById('linkInput').value.trim();
+    const hasil = document.getElementById('hasil');
+    hasil.style.display = 'block';
+
+    if(!input.includes('excellentarea.vercel.app')){
+      hasil.innerHTML = '<div class="invalid">❌ Link tidak valid!<br>Harus salin dari EXCELLENT AREA dulu bro</div>';
+      return;
+    }
+
+    const match = input.match(/[?&]v=(\d+)/);
+    if(!match){
+      hasil.innerHTML = '<div class="invalid">❌ Link tidak ada nomor videonya!</div>';
+      return;
+    }
+
+    const nomor = match[1];
+    const linkDownload = videos[nomor];
+
+    if(!linkDownload){
+      hasil.innerHTML = '<div class="invalid">❌ Video ' + nomor + ' belum tersedia bro</div>';
+      return;
+    }
+
+    hasil.innerHTML = `
+      <div class="valid">✅ Link Valid! Video ${nomor} dari EXCELLENT AREA</div>
+      <a class="dl" href="${linkDownload}" target="_blank">⬇ DOWNLOAD VIDEO ${nomor}</a>
+    `;
+  }
+
+  // Bonus: kalau orang buka langsung excellentdownload.vercel.app/?v=39
+  // Otomatis ke-isi dan ke-cek
+  window.onload = function(){
+    const params = new URLSearchParams(window.location.search);
+    const v = params.get('v');
+    if(v){
+      document.getElementById('linkInput').value = 'https://excellentarea.vercel.app/?v=' + v;
+      cekLink();
+    }
+  }
+</script>
+</body>
+</html>
