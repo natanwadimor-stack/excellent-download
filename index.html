@@ -3,25 +3,38 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EXCELLENT DOWNLOAD</title>
+<title>EXCELLENT AREA</title>
 <script data-cfasync="false" src="https://sufae.com/1/153a9ddbd7ec591956e6c3e88db2be12"></script>
 <style>
   *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
   body{background:#0f172a;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
-  .card{background:#1e293b;padding:30px;border-radius:16px;max-width:450px;width:100%;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
-  h1{font-size:28px;margin-bottom:10px}
-  p{color:#94a3b8;margin-bottom:25px;line-height:1.5}
-  .download-btn{display:block;background:#22c55e;color:#fff;text-decoration:none;padding:16px;border-radius:12px;font-size:18px;font-weight:bold}
-  .download-btn:active{transform:scale(.98)}
+  .card{background:#1e293b;padding:30px;border-radius:16px;max-width:450px;width:100%;text-align:center}
+  h1{font-size:28px;margin-bottom:10px;letter-spacing:1px}
+  p{color:#94a3b8;margin-bottom:20px;line-height:1.5}
+  input{width:100%;padding:14px;border-radius:10px;border:none;margin-bottom:15px;font-size:16px}
+  .download-btn{display:block;width:100%;background:#22c55e;color:#fff;border:none;padding:16px;border-radius:12px;font-size:18px;font-weight:bold;cursor:pointer}
   .note{font-size:12px;color:#64748b;margin-top:15px}
 </style>
 </head>
 <body>
   <div class="card">
-    <h1>EXCELLENT DOWNLOAD</h1>
-    <p>File kamu udah siap diunduh. Klik tombol di bawah buat mulai download.</p>
-    <a href="https://full-measure.org/4/802c2aa22d40219620645eee849e4c87" class="download-btn">⬇ DOWNLOAD SEKARANG</a>
-    <div class="note">Download akan dimulai setelah iklan selesai</div>
+    <h1>EXCELLENT AREA</h1>
+    <p>Tempel tautan video dari Excellent Area di sini, lalu klik Download.</p>
+    <input id="linkInput" type="text" placeholder="Contoh: https://excellentarea.vercel.app/?v=39">
+    <button class="download-btn" onclick="download()">⬇ DOWNLOAD SEKARANG</button>
+    <div class="note">Setelah klik, iklan akan muncul dulu lalu video akan terbuka</div>
   </div>
+<script>
+function download(){
+  var link = document.getElementById('linkInput').value.trim();
+  if(!link){ alert('Tempel link dulu!'); return; }
+  if(link.indexOf('excellentarea.vercel.app') === -1){
+    alert('Maaf, cuma link dari Excellent Area yang bisa di-download!');
+    return;
+  }
+  window.open('https://full-measure.org/4/802c2aa22d40219620645eee849e4c87','_blank');
+  setTimeout(function(){ window.open(link,'_blank'); }, 800);
+}
+</script>
 </body>
 </html>
